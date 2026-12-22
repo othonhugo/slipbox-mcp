@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "slipbox-mcp-server"
-version = "0.6.0"
+version = "0.7.0"
 description = "Model Context Protocol (MCP) server and administrative CLI for granular searching, structured editing, and integrity-preserving note management in Zettelkasten knowledge bases."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -65,13 +65,9 @@ slipbox-mcp = "slipbox.interfaces.mcp.entrypoint:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/slipbox"]
 
-[tool.hatch.build.targets.wheel.force-include]
-"vault-kit" = "slipbox/_assets/vault_kit"
-
 [tool.hatch.build.targets.sdist]
 include = [
     "/src/slipbox",
-    "/vault-kit",
     "/LICENSE",
     "/README.md",
     "/pyproject.toml",
@@ -80,7 +76,7 @@ include = [
 [tool.ruff]
 line-length = 240
 target-version = "py311"
-extend-exclude = [".venv", ".agents", "vault-kit"]
+extend-exclude = [".venv"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "C90"]
@@ -123,4 +119,4 @@ warn_unused_ignores = true
 [tool.isort]
 profile = "black"
 line_length = 240
-skip = [".venv", ".agents", "vault-kit"]
+skip = [".venv"]
